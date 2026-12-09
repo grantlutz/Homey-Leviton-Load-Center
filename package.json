@@ -18,7 +18,7 @@
   "author": "Grant Lutz <grant.lutz@gmail.com>",
   "license": "MIT",
   "dependencies": {
-    "ws": "^8.18.0"
+    "ws": "^8.23.0"
   },
   "devDependencies": {
     "homey-apps-sdk-v3-types": "^0.3.5"
