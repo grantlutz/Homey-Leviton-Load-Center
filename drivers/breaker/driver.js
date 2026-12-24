@@ -1,7 +1,7 @@
 'use strict';
 
 const Homey = require('homey');
-const { shouldIncludeBreaker, classifyBreaker } = require('../../lib/normalize');
+const { shouldIncludeBreaker, classifyBreaker, isBreakerOn } = require('../../lib/normalize');
 const { registerPairAuth, registerRepairAuth } = require('../../lib/authSession');
 
 module.exports = class BreakerDriver extends Homey.Driver {
@@ -10,7 +10,15 @@ module.exports = class BreakerDriver extends Homey.Driver {
 
     // Condition cards.
     this.homey.flow.getConditionCard('breaker_is_on')
-      .registerRunListener(async (args) => args.device.getCapabilityValue('onoff') === true);
+      .registerRunListener(async (args) => {
+        const device = args.device;
+        // Gen-1 breakers have no onoff tile; fall back to their reported breaker_state.
+        return isBreakerOn({
+          hasOnOff: device.hasCapability('onoff'),
+          onoff: device.hasCapability('onoff') ? device.getCapabilityValue('onoff') : null,
+          breakerState: device.getCapabilityValue('breaker_state'),
+        });
+      });
     this.homey.flow.getConditionCard('breaker_state_is')
       .registerRunListener(async (args) => args.device.getCapabilityValue('breaker_state') === args.state);
 

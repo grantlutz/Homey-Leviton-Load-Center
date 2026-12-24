@@ -19,5 +19,8 @@
   },
   "1.0.9": {
     "en": "Repair no longer opens a blank window. New optional 'Stay signed in' keeps the Leviton session renewed automatically; one Repair now restores all devices, and a new Flow trigger fires if sign-in fails."
+  },
+  "1.0.10": {
+    "en": "Renamed to Leviton Load Center Connect. The app image is now a real photo of a Leviton Load Center installed in a home. Fixed Repair and added automatic renewal of the Leviton session (Stay signed in). Network requests to Leviton now time out after 20 seconds instead of hanging. The 'Breaker is on' Flow condition now works for Gen 1 breakers. Updated the sign-in screen note about saved passwords."
   }
 }

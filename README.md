@@ -1,4 +1,4 @@
-# Leviton Load Center — Homey Pro App
+# Leviton Load Center Connect — Homey Pro App
 
 A native **Homey Pro** app that monitors and controls **Leviton 2nd-generation Smart Load Center**
 circuit breakers (LWHEM Whole-Home Energy Module and the older LDATA/DAU panel) through the
@@ -10,7 +10,7 @@ circuit breakers (LWHEM Whole-Home Energy Module and the older LDATA/DAU panel) 
 > [`aioleviton`](https://github.com/gtxaspec/aioleviton) protocol library — reimplemented
 > clean-room in Node.js for the Homey SDK. If you use Home Assistant, use the original.
 
-> ⚠️ **Unofficial.** Leviton publishes no public API. This app talks to the same private cloud the
+> ⚠️ **Community-built, not affiliated with Leviton.** Leviton publishes no public API. This app talks to the same private cloud the
 > My Leviton app uses. Leviton can change it and break the app at any time. It is **cloud-dependent**
 > (no local fallback) and requires a **Homey Pro** (sideloaded via the Homey CLI — Homey Cloud only
 > runs published Store apps).
@@ -107,7 +107,7 @@ paired devices, settings, and Flows are preserved across reinstalls.
 
 ## Pairing your devices
 
-1. In the Homey mobile app go to **Devices → “+” → Leviton Load Center**.
+1. In the Homey mobile app go to **Devices → “+” → Leviton Load Center Connect**.
 2. Pick a driver — start with **Breaker**.
 3. Sign in with your **My Leviton e-mail and password**. The **Sign in** button lights up blue once
    both fields are filled — tap it (not the OS keyboard's return key, though that works too).
@@ -134,11 +134,11 @@ Maintenance → Repair** and sign in again. All devices recover at once — the 
 
 ## Configuration (app settings)
 
-**More → Apps → Leviton Load Center → Configure app:**
+**More → Apps → Leviton Load Center Connect → Configure app:**
 
 | Setting | Effect |
 |---|---|
-| **Read-only mode** | Disables all breaker control (on/off/trip/bulk). Takes effect on app restart. |
+| **Read-only mode** | Disables all breaker control (on/off/trip/bulk) and removes the on/off tile from Gen 2 breakers. Takes effect immediately; no app restart needed. |
 | **Calculate current from power ÷ voltage** | Derive amps instead of using the reported `rmsCurrent`. |
 | **208 V system** | Use a 208 V divisor for 2-pole calculated current (commercial split-phase). |
 | **Hide non-smart / placeholder breakers** | Exclude placeholder slots that only carry an LSBMA CT. |
@@ -238,7 +238,7 @@ control in particular).
 
 ## Limitations & notes
 
-- **Unofficial & cloud-only** — breaks if Leviton changes the API or the cloud/Internet is down.
+- **Community-built & cloud-only** (not affiliated with Leviton) — breaks if Leviton changes the API or the cloud/Internet is down.
 - **Gen 1 breakers** can be tripped remotely but **not re-closed** remotely (hardware limitation).
 - **CT double-counting:** if a CT measures a circuit already represented by a breaker device, both
   appear as consumers in Homey Energy. Remove whichever you don't want counted.

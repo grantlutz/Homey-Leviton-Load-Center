@@ -27,7 +27,7 @@ account — that's all "becoming a developer" takes).
         trademark use. A generic breaker illustration is safest.
 - [ ] **README.txt for the store.** The App Store listing text comes from `README.txt` (not
       `README.md`). Create it with a short user-facing description:
-      what it does, that it's unofficial, that it needs a My Leviton account + LWHEM/LDATA hub.
+      what it does, that it's not affiliated with Leviton, that it needs a My Leviton account + LWHEM/LDATA hub.
 - [ ] **Verify the manifest basics** in `.homeycompose/app.json`: bump `version` if needed, and make
       sure `source` and `support` URLs point at your real GitHub repo (create one and push this
       folder). The `homeyCommunityTopicId` field is optional but recommended once you open a forum
@@ -74,7 +74,7 @@ changing it orphans everyone's devices.
   `[APP][Pro] Leviton Load Center` — this is where users ask questions. Put its topic id in
   `homeyCommunityTopicId` in `.homeycompose/app.json` so the app links to it.
 - Keep the GitHub repo public with issues enabled (the manifest's `source`/`support` URLs).
-- State clearly in the listing that this is **unofficial**, cloud-based, and can break if Leviton
+- State clearly in the listing that this is **community-built and not affiliated with Leviton**, cloud-based, and can break if Leviton
   changes their API — it sets expectations and it's required honesty for cloud apps.
 
 ## 6. Things specific to this app to keep in mind

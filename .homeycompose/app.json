@@ -1,13 +1,13 @@
 {
   "id": "io.github.grantlutz.loadcenter",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "compatibility": ">=5.0.0",
   "sdk": 3,
   "platforms": [
     "local"
   ],
   "name": {
-    "en": "Leviton Load Center"
+    "en": "Leviton Load Center Connect"
   },
   "description": {
     "en": "Monitor and control every circuit in your smart electrical panel."

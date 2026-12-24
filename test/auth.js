@@ -292,6 +292,82 @@ t('pair: login view skipped only when the session validates', async () => {
   assert.strictEqual(await s.handlers.login({ username: 'a', password: 'b' }), true);
 });
 
+
+// ---- REST timeouts ----------------------------------------------------
+function abortError() { const e = new Error('This operation was aborted'); e.name = 'AbortError'; return e; }
+function hangUntilAbort(signal) {
+  return new Promise((resolve, reject) => {
+    if (signal.aborted) { reject(abortError()); return; }
+    signal.addEventListener('abort', () => reject(abortError()));
+  });
+}
+
+t('REST timeout: hung request is aborted and reported as a connection timeout', async () => {
+  let seenSignal = null;
+  const client = new LevitonClient({
+    timeoutMs: 40,
+    fetchImpl: (url, init) => { seenSignal = init.signal; return hangUntilAbort(init.signal); },
+  });
+  const started = Date.now();
+  await assert.rejects(client.getBreaker('b1'), (err) => err.code === ERR.CONNECTION && /timeout/i.test(err.message));
+  assert.ok(seenSignal, 'fetch received an AbortSignal');
+  assert.strictEqual(seenSignal.aborted, true);
+  assert.ok(Date.now() - started < 2000, 'gave up promptly');
+});
+
+t('REST timeout: hung response body is aborted too', async () => {
+  const client = new LevitonClient({
+    timeoutMs: 40,
+    fetchImpl: async (url, init) => ({
+      ok: true, status: 200, json: async () => ({}), text: () => hangUntilAbort(init.signal),
+    }),
+  });
+  await assert.rejects(client.getBreaker('b1'), (err) => err.code === ERR.CONNECTION && /timeout/i.test(err.message));
+});
+
+t('REST timeout: timer is cleared after a normal response (no late abort)', async () => {
+  let seenSignal = null;
+  const client = new LevitonClient({
+    timeoutMs: 40,
+    fetchImpl: async (url, init) => {
+      seenSignal = init.signal;
+      return { ok: true, status: 200, text: async () => JSON.stringify({ id: 'b1' }), json: async () => ({ id: 'b1' }) };
+    },
+  });
+  assert.deepStrictEqual(await client.getBreaker('b1'), { id: 'b1' });
+  await new Promise((r) => setTimeout(r, 80));
+  assert.strictEqual(seenSignal.aborted, false);
+});
+
+t('REST timeout: default is 20 s from TIMINGS.HTTP_TIMEOUT', async () => {
+  const { TIMINGS } = require('../lib/constants');
+  assert.strictEqual(TIMINGS.HTTP_TIMEOUT, 20000);
+  assert.strictEqual(new LevitonClient()._timeoutMs, 20000);
+});
+
+// ---- "Breaker is on" condition ---------------------------------------
+t('"Breaker is on": Gen 2 uses the onoff tile', async () => {
+  const { isBreakerOn } = require('../lib/normalize');
+  assert.strictEqual(isBreakerOn({ hasOnOff: true, onoff: true, breakerState: 'off' }), true);
+  assert.strictEqual(isBreakerOn({ hasOnOff: true, onoff: false, breakerState: 'on' }), false);
+  assert.strictEqual(isBreakerOn({ hasOnOff: true, onoff: null, breakerState: 'on' }), false);
+});
+
+t('"Breaker is on": Gen 1 (no onoff) uses the reported breaker_state', async () => {
+  const { isBreakerOn, mapBreakerState } = require('../lib/normalize');
+  // Gen 1 on/off as the app itself normalizes it from Leviton currentState.
+  const gen1 = { model: 'DGA120', canRemoteOn: false, connected: true };
+  const on = mapBreakerState({ ...gen1, currentState: 'ManualON' });
+  const off = mapBreakerState({ ...gen1, currentState: 'ManualOFF' });
+  const tripped = mapBreakerState({ ...gen1, currentState: 'GFCIFault' });
+  assert.strictEqual(isBreakerOn({ hasOnOff: false, onoff: null, breakerState: on.state }), true);
+  assert.strictEqual(isBreakerOn({ hasOnOff: false, onoff: null, breakerState: off.state }), false);
+  assert.strictEqual(isBreakerOn({ hasOnOff: false, onoff: null, breakerState: tripped.state }), false);
+  assert.strictEqual(isBreakerOn({ hasOnOff: false, onoff: null, breakerState: 'offline' }), false);
+  // Not yet reported: unknown is not on (no guessing from power).
+  assert.strictEqual(isBreakerOn({ hasOnOff: false, onoff: null, breakerState: null }), false);
+});
+
 module.exports = async function run() {
   let passed = 0;
   let failed = 0;

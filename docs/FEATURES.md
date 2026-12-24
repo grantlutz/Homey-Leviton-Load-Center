@@ -1,4 +1,4 @@
-# Leviton Load Center for Homey — Features, Functionality & Use Cases
+# Leviton Load Center Connect for Homey — Features, Functionality & Use Cases
 
 The complete reference for what the app does and how to use it. For install/pairing basics see the
 [README](../README.md); for the project's guiding principles see the
@@ -144,7 +144,7 @@ triggers, so you can push values into notifications, logic cards, webhooks, MQTT
 
 ## App settings
 
-**More → Apps → Leviton Load Center → Configure app**
+**More → Apps → Leviton Load Center Connect → Configure app**
 
 | Setting | Default | Effect |
 |---|---|---|

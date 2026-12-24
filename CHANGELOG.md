@@ -13,6 +13,21 @@ All notable changes to this project are recorded here, newest first.
 >   fixes = patch, new cards/capabilities = minor, breaking = major.
 > - Entries say what a **user** will notice, not which files changed.
 
+## 1.0.10 — 2026-12-24
+
+App Store preparation.
+
+### Changed
+- **App name is now "Leviton Load Center Connect"**; "Unofficial" wording removed from the README and docs. The store readme still says the app is not affiliated with or endorsed by Leviton.
+- **App image** replaced with a real photo of a white Leviton Load Center installed in a home (from leviton.com), at 250x175, 500x350 and 1000x700.
+- Dependency `ws` updated to 8.23.0.
+
+### Fixed
+- Includes the 1.0.9 fixes: Repair no longer opens a blank window, and the Leviton session renews automatically when *Stay signed in* is on.
+- Network requests to the Leviton cloud now time out after 20 seconds instead of hanging.
+- The **Breaker is on** Flow condition now works for Gen 1 breakers (it was always false because Gen 1 breakers have no on/off tile).
+- The sign-in screen footer now says the password is saved on the Homey when *Stay signed in* is ticked; the README now says read-only mode takes effect immediately.
+
 ## 1.0.9 — 2026-10-22
 
 Sign-in reliability. Not an App Store release (developer install only).

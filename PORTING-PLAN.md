@@ -14,7 +14,7 @@ there is **no native Homey app**. Rather than bridge through Home Assistant, thi
 first-class Homey Pro app that talks to the Leviton cloud directly and exposes every breaker as a
 Homey device with full Energy-dashboard, Insights, and Flow integration.
 
-**Deployment reality:** unofficial cloud API → can break if Leviton changes it; cloud-dependent →
+**Deployment reality:** private (undocumented) cloud API → can break if Leviton changes it; cloud-dependent →
 no data during outages; requires **Homey Pro** (CLI sideload) — Homey Cloud only runs store apps.
 Credentials are entered in the app's own pairing screen, never in chat.
 

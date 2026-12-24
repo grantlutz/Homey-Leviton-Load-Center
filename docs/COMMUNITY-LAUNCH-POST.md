@@ -11,7 +11,7 @@ this file.
 ## Subject
 
 ```
-[APP][Pro] Leviton Load Center (Unofficial) — smart breaker monitoring, energy & control
+[APP][Pro] Leviton Load Center Connect — smart breaker monitoring, energy & control
 ```
 
 ---
@@ -23,7 +23,7 @@ Hi all 👋
 I'm sharing a new app for **Leviton Smart Load Centers**: per-circuit energy monitoring and breaker
 control for your electrical panel, natively in Homey.
 
-> ⚠️ **This is an unofficial community app.** It is not affiliated with, endorsed by, or supported
+> ⚠️ **This is a community-built app.** It is not affiliated with, endorsed by, or supported
 > by Leviton. It uses the same private cloud service as the My Leviton mobile app, which means it
 > **requires an internet connection** and could stop working if Leviton changes their service.
 > Please keep that in mind before relying on it for anything critical.

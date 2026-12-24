@@ -39,10 +39,11 @@ We use Leviton's private cloud uninvited. The polite guest gets to stay.
 4. If Leviton ever objects, the responsible-citizen story (fewer API calls than their own app) must
    still be true.
 
-## Article III — Honesty about being unofficial
+## Article III — Honesty about being a community-built app
 
-1. This is an **unofficial** integration of a **private** API. Every user-facing surface (store
-   listing, README, pairing) must say so, and must say it is cloud-dependent.
+1. This is a **community-built** integration of a **private** API, not affiliated with Leviton.
+   Every user-facing surface (store listing, README, pairing) must say it is not affiliated with
+   or endorsed by Leviton, and must say it is cloud-dependent.
 2. When Leviton changes something and the app breaks, devices go **unavailable with an honest
    message** — never silently frozen values.
 3. No affiliation with or endorsement by Leviton Manufacturing Co. is implied. Trademarks and
